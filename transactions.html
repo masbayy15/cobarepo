@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hutang Piutang | Toko Kelontong</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2><i class="ri-store-2-line"></i> TokoKu</h2>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="ri-dashboard-line"></i> Dashboard</a></li>
+            <li><a href="customers.html"><i class="ri-group-line"></i> Pelanggan</a></li>
+            <li><a href="transactions.html" class="active"><i class="ri-exchange-dollar-line"></i> Hutang/Piutang</a></li>
+            <li style="margin-top: 1.5rem;"><a href="#" onclick="App.logout()" style="color: var(--danger);"><i class="ri-logout-box-line"></i> Keluar</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <h1>Catatan Hutang / Piutang</h1>
+            <button class="btn btn-primary" onclick="App.openTrxModal()">
+                <i class="ri-add-line"></i> Catat Transaksi
+            </button>
+        </header>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pelanggan</th>
+                        <th>Jenis</th>
+                        <th>Jumlah</th>
+                        <th>Jatuh Tempo</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="transaction-list">
+                    <!-- Transactions will be injected here -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Modal Transaksi -->
+    <div class="modal" id="trx-modal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 1.5rem;">Catat Transaksi Baru</h2>
+            <form id="trx-form" onsubmit="App.saveTransaction(event)">
+                <div class="form-group">
+                    <label>Pelanggan</label>
+                    <select id="trx-customer" required>
+                        <option value="">Pilih Pelanggan...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Jenis Transaksi</label>
+                    <select id="trx-jenis" required>
+                        <option value="piutang">Piutang (Pelanggan Hutang ke Toko)</option>
+                        <option value="hutang">Hutang (Toko Hutang ke Pemasok/Pelanggan)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Jumlah (Rp)</label>
+                    <input type="number" id="trx-jumlah" required min="1" placeholder="Contoh: 50000">
+                </div>
+                <div class="form-group">
+                    <label>Tanggal Jatuh Tempo</label>
+                    <input type="date" id="trx-tanggal" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn" style="background: var(--background)" onclick="App.closeModal('trx-modal')">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            App.loadTransactions();
+        });
+    </script>
+</body>
+</html>

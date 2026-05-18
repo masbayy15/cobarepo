@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Toko Kelontong</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+    <aside class="sidebar">
+        <h2><i class="ri-store-2-line"></i> TokoKu</h2>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active"><i class="ri-dashboard-line"></i> Dashboard</a></li>
+            <li><a href="customers.html"><i class="ri-group-line"></i> Pelanggan</a></li>
+            <li><a href="transactions.html"><i class="ri-exchange-dollar-line"></i> Hutang/Piutang</a></li>
+            <li style="margin-top: 1.5rem;"><a href="#" onclick="App.logout()" style="color: var(--danger);"><i
+                        class="ri-logout-box-line"></i> Keluar</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <h1>Dashboard Overview</h1>
+            <p id="current-date" style="color: var(--text-muted); font-weight: 500;"></p>
+        </header>
+
+        <div class="cards-grid">
+            <div class="card danger">
+                <h3>Total Piutang (Belum Dibayar Pelanggan)</h3>
+                <div class="value" id="total-piutang">Rp 0</div>
+            </div>
+            <div class="card success">
+                <h3>Total Hutang (Toko Belum Bayar)</h3>
+                <div class="value" id="total-hutang">Rp 0</div>
+            </div>
+        </div>
+
+        <div class="notifications" id="notif-container" style="display: none;">
+            <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 8px;">
+                <i class="ri-alarm-warning-line" style="color: var(--danger);"></i>
+                Perhatian: Pembayaran Jatuh Tempo
+            </h3>
+            <div id="notif-list">
+                <!-- Notifications will be injected here -->
+            </div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('current-date').textContent = new Date().toLocaleDateString('id-ID', options);
+            App.loadDashboard();
+        });
+    </script>
+</body>
+
+</html>
